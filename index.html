@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OBSCORE健康リスクアドバイザー</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">OBSCORE Gemini Gem Companion</p>
+        <h1>OBSCORE健康リスクアドバイザー</h1>
+        <p class="lead">20指標から肥満関連リスクを整理し、受診相談と生活改善の優先順位を見える化します。</p>
+      </div>
+      <nav class="top-actions" aria-label="外部リンク">
+        <a href="https://www.nature.com/articles/s41591-026-04353-2" target="_blank" rel="noreferrer">Nature Medicine</a>
+        <a href="https://www.omicscience.org/apps/obscore/" target="_blank" rel="noreferrer">公式OBSCORE</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="workspace" aria-label="OBSCORE分析">
+        <aside class="input-panel">
+          <div class="panel-heading">
+            <h2>健診データ</h2>
+            <button id="sampleBtn" class="ghost-button" type="button">サンプル</button>
+          </div>
+
+          <form id="riskForm">
+            <fieldset>
+              <legend>基本情報</legend>
+              <label>年齢
+                <input id="age" name="age" type="number" min="18" max="100" inputmode="numeric" placeholder="例 45" />
+              </label>
+              <label>性別
+                <select id="sex" name="sex">
+                  <option value="">未選択</option>
+                  <option value="female">女性</option>
+                  <option value="male">男性</option>
+                  <option value="other">その他・回答しない</option>
+                </select>
+              </label>
+              <div class="two-col">
+                <label>身長 cm
+                  <input id="height" name="height" type="number" min="120" max="230" step="0.1" placeholder="170" />
+                </label>
+                <label>体重 kg
+                  <input id="weight" name="weight" type="number" min="30" max="250" step="0.1" placeholder="82" />
+                </label>
+              </div>
+              <label>腰囲 cm
+                <input id="waist" name="waist" type="number" min="40" max="200" step="0.1" placeholder="92" />
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>血液・生化学</legend>
+              <div class="two-col">
+                <label>HbA1c %
+                  <input id="hba1c" name="hba1c" type="number" min="3" max="15" step="0.1" />
+                </label>
+                <label>空腹時血糖 mg/dL
+                  <input id="glucose" name="glucose" type="number" min="50" max="400" step="1" />
+                </label>
+              </div>
+              <div class="two-col">
+                <label>中性脂肪 mg/dL
+                  <input id="triglycerides" name="triglycerides" type="number" min="20" max="1000" step="1" />
+                </label>
+                <label>HDL mg/dL
+                  <input id="hdl" name="hdl" type="number" min="10" max="150" step="1" />
+                </label>
+              </div>
+              <div class="two-col">
+                <label>LDL mg/dL
+                  <input id="ldl" name="ldl" type="number" min="20" max="300" step="1" />
+                </label>
+                <label>CRP mg/L
+                  <input id="crp" name="crp" type="number" min="0" max="100" step="0.1" />
+                </label>
+              </div>
+              <div class="two-col">
+                <label>ALT U/L
+                  <input id="alt" name="alt" type="number" min="1" max="500" step="1" />
+                </label>
+                <label>クレアチニン mg/dL
+                  <input id="creatinine" name="creatinine" type="number" min="0.1" max="10" step="0.01" />
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>バイタル・生活</legend>
+              <div class="two-col">
+                <label>収縮期血圧
+                  <input id="sbp" name="sbp" type="number" min="70" max="250" step="1" />
+                </label>
+                <label>拡張期血圧
+                  <input id="dbp" name="dbp" type="number" min="40" max="150" step="1" />
+                </label>
+              </div>
+              <label>安静時心拍数 bpm
+                <input id="heartRate" name="heartRate" type="number" min="35" max="180" step="1" />
+              </label>
+              <div class="two-col">
+                <label>喫煙歴
+                  <select id="smoking" name="smoking">
+                    <option value="">未選択</option>
+                    <option value="never">なし</option>
+                    <option value="past">過去にあり</option>
+                    <option value="current">現在あり</option>
+                  </select>
+                </label>
+                <label>身体活動
+                  <select id="activity" name="activity">
+                    <option value="">未選択</option>
+                    <option value="high">高い</option>
+                    <option value="moderate">中等度</option>
+                    <option value="low">低い</option>
+                  </select>
+                </label>
+              </div>
+              <div class="check-grid" aria-label="家族歴">
+                <label><input id="familyDiabetes" type="checkbox" /> 糖尿病の家族歴</label>
+                <label><input id="familyHeart" type="checkbox" /> 心疾患の家族歴</label>
+              </div>
+              <label>社会経済・生活ストレス
+                <select id="stress" name="stress">
+                  <option value="">未選択</option>
+                  <option value="low">低い</option>
+                  <option value="medium">中等度</option>
+                  <option value="high">高い</option>
+                </select>
+              </label>
+            </fieldset>
+          </form>
+
+          <section class="upload-box" aria-label="ファイル入力">
+            <h2>画像・PDFメモ</h2>
+            <input id="fileInput" type="file" accept="image/*,.pdf,.txt,.csv" />
+            <textarea id="rawText" rows="5" placeholder="健診結果のテキストを貼り付けると、HbA1cや血糖などを抽出します。"></textarea>
+            <button id="parseBtn" class="primary-button" type="button">数値を抽出</button>
+          </section>
+        </aside>
+
+        <section class="result-panel">
+          <div class="summary-band">
+            <div>
+              <span class="metric-label">教育用リスク整理</span>
+              <strong id="riskLevel">入力待ち</strong>
+            </div>
+            <div>
+              <span class="metric-label">BMI</span>
+              <strong id="bmiValue">--</strong>
+            </div>
+            <div>
+              <span class="metric-label">腰囲身長比</span>
+              <strong id="whtrValue">--</strong>
+            </div>
+            <div>
+              <span class="metric-label">入力充足</span>
+              <strong id="completionValue">0%</strong>
+            </div>
+          </div>
+
+          <div class="chart-area">
+            <canvas id="riskCanvas" width="700" height="430" aria-label="リスクレーダーチャート"></canvas>
+          </div>
+
+          <section class="analysis-grid" aria-live="polite">
+            <article>
+              <h2>注目すべきリスク因子</h2>
+              <ul id="riskFactors" class="clean-list"></ul>
+            </article>
+            <article>
+              <h2>推奨アクション</h2>
+              <ol id="actions" class="action-list"></ol>
+            </article>
+          </section>
+
+          <section class="evidence-section">
+            <h2>最新エビデンス</h2>
+            <div class="source-grid">
+              <a href="https://www.nature.com/articles/s41591-026-04353-2" target="_blank" rel="noreferrer">
+                <strong>Demircan et al., Nature Medicine 2026</strong>
+                <span>BMI 27以上の約20万人から20特徴量を選び、18合併症の10年リスク層別化を検証。</span>
+              </a>
+              <a href="https://www.nature.com/articles/s41591-026-04370-1" target="_blank" rel="noreferrer">
+                <strong>Nature Medicine Research Briefing</strong>
+                <span>同じ年齢・性別・BMIでも合併症リスクが異なることをOBSCOREで示した解説。</span>
+              </a>
+              <a href="https://www.omicscience.org/apps/obscore/" target="_blank" rel="noreferrer">
+                <strong>omicscience.org 公式ツール</strong>
+                <span>個別リスク推定は公式OBSCOREで確認してください。</span>
+              </a>
+            </div>
+          </section>
+
+          <section class="gem-section">
+            <div class="panel-heading">
+              <h2>Gemini Gem用プロンプト</h2>
+              <button id="copyPromptBtn" class="ghost-button" type="button">コピー</button>
+            </div>
+            <textarea id="gemPrompt" rows="10" readonly></textarea>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <strong>免責事項:</strong> 本アプリは健康教育・情報整理目的です。診断、処方、投薬変更、緊急判断は医師・医療機関に相談してください。
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
